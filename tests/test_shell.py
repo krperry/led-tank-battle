@@ -330,5 +330,7 @@ def test_self_test_report(tmp_path, monkeypatch):
     shell.self_test(main.App, str(report))
     lines = report.read_text().splitlines()
     assert any(line.startswith("ok game") for line in lines)
-    assert not any(line.startswith("FAILED") and "NVDA" not in line
-                   and "speech" not in line for line in lines), lines
+    # A computer without JAWS, such as GitHub's, cannot open it.
+    failed = [line for line in lines if line.startswith("FAILED")
+              and not line.startswith("FAILED jaws")]
+    assert not failed
