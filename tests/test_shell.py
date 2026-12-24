@@ -10,11 +10,20 @@ from helpers import ROOT, heard, make_app, run_for
 import main
 import shell
 import waves
+from panel import HEIGHT, WIDTH
 
 
 @pytest.fixture
-def app(tmp_path):
+def opening(tmp_path):
+    """The app while the announcer talks."""
     return make_app(tmp_path)
+
+
+@pytest.fixture
+def app(opening):
+    """The app when the announcer is done."""
+    opening.welcoming = False
+    return opening
 
 
 def pages_of(app):
@@ -125,19 +134,37 @@ def test_resets_ask_first(app, line, page):
         assert kept == (answer == 0)
 
 
-def test_the_announcement_can_be_skipped_at_once(app):
-    assert app.welcoming
-    app.key(pygame.K_DOWN)
-    assert not app.welcoming and app.page == "Main menu"
-    assert not app.channels["announcer"].get_busy()
+def test_the_announcement_can_be_skipped_at_once(opening):
+    assert opening.welcoming
+    opening.key(pygame.K_DOWN)
+    assert not opening.welcoming and opening.page == "Main menu"
+    assert not opening.channels["announcer"].get_busy()
 
 
-def test_the_announcement_plays_once_then_the_menu_speaks(app):
-    run_for(app, 1.6)
-    assert app.channels["announcer"].get_busy() and not app.spoken
-    app.channels["announcer"].stop()
-    run_for(app, 0.1)
-    assert len(app.spoken) == 1 and app.NAME in app.spoken[0]
+@pytest.mark.parametrize("wait", [0.1, 3])
+@pytest.mark.parametrize("key", [pygame.K_RETURN, pygame.K_KP_ENTER,
+                                 pygame.K_SPACE, pygame.K_RIGHT,
+                                 pygame.K_ESCAPE])
+def test_skipping_the_announcement_leads_to_the_menu(opening, key, wait):
+    run_for(opening, wait)
+    opening.key(key)
+    assert opening.running and opening.game is None
+    assert opening.page == "Main menu"
+    assert not opening.channels["announcer"].get_busy()
+    run_for(opening, 0.6)
+    assert len(opening.spoken) == 1
+    assert opening.NAME in opening.spoken[0]
+    assert opening.page_items()[0] in opening.spoken[0]
+    opening.key(pygame.K_RETURN)             # the next press chooses
+    assert opening.page == "game"
+
+
+def test_the_announcement_plays_once_then_the_menu_speaks(opening):
+    run_for(opening, 1.6)
+    assert opening.channels["announcer"].get_busy() and not opening.spoken
+    opening.channels["announcer"].stop()
+    run_for(opening, 0.1)
+    assert len(opening.spoken) == 1 and opening.NAME in opening.spoken[0]
 
 
 def test_the_announcement_can_be_turned_off_and_replayed(app, tmp_path):
@@ -282,6 +309,14 @@ def test_f1_says_what_to_do_and_stops_play(app, monkeypatch):
     app.draw()
     app.key(pygame.K_F1)
     assert opened and opened[0].endswith("help.html")
+
+
+def test_a_click_during_the_announcement_chooses(opening):
+    opening.draw()
+    area = opening.picture_area()
+    opening.click((area.x + 300 * area.w // WIDTH,
+                   area.y + 175 * area.h // HEIGHT))
+    assert not opening.welcoming and opening.page == "game"
 
 
 def test_the_mouse_can_choose_a_line(app):

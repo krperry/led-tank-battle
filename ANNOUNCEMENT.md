@@ -1,7 +1,7 @@
 # LED Tank Battle 1.0: a game of tag, by ear
 
 LED Tank Battle is a new game in the style of the little LED handhelds of the
-late 1970s. It is a free Windows game for blind and sighted players alike.
+late 1970s. It is a free Windows game.
 
 You drive a training rover around a small field with walls and hazards. Your
 rivals hum, beep and warble, and you hear where they are and how close. Line

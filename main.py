@@ -59,7 +59,7 @@ GUIDE = [
 
 class App(Shell):
     NAME = "LED Tank Battle"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "danger": "Danger volume", "rival 0": "Rival volume",
         "rival 1": "Rival volume", "rival 2": "Rival volume",

@@ -3,6 +3,12 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.0.1, 24 December 2026
+
+- Pressing Enter, Space, Right Arrow or Escape during the opening announcement
+  now only skips it, and then the main menu speaks. Before, Enter also started
+  a timed round, so it seemed that there was no menu.
+
 ## 1.0.0, 24 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested

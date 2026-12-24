@@ -50,6 +50,9 @@ READ_ON = " Press Down Arrow for the next part."
 
 # Keys that screen reader users press for the screen reader, not the game.
 CONTROL_KEYS = (pygame.K_LCTRL, pygame.K_RCTRL)
+# While the announcer talks these only skip it: nobody has heard the menu.
+CHOOSE_KEYS = (pygame.K_RETURN, pygame.K_SPACE, pygame.K_RIGHT,
+               pygame.K_ESCAPE)
 READER_KEYS = CONTROL_KEYS + (
     pygame.K_LSHIFT, pygame.K_RSHIFT, pygame.K_LALT, pygame.K_RALT,
     pygame.K_LGUI, pygame.K_RGUI, pygame.K_CAPSLOCK, pygame.K_NUMLOCKCLEAR,
@@ -470,6 +473,8 @@ class Shell:
         if self.welcoming:
             self.stop_welcome()
             self.greet(0.5)              # unless this key says something
+            if key in CHOOSE_KEYS:       # the menu has not been heard yet
+                return
         elif self.page != "game":
             self.channels["announcer"].stop()     # a replay
         if key == pygame.K_F1:
@@ -723,6 +728,8 @@ class Shell:
                 (position[1] - area.y) * HEIGHT // area.h,
                 len(self.page_items()), self.choice)
             if row is not None and self.page not in self.TEXTS:
+                if self.welcoming:       # a click does choose
+                    self.stop_welcome()
                 self.choice = row
                 self.key(pygame.K_RETURN)
 
