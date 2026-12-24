@@ -1,0 +1,193 @@
+# LED Tank Battle
+
+A game of tag for training rovers, in the style of the LED handhelds of the
+late 1970s. Drive around a small field, find your rivals, line up, and tag
+them with a harmless pulse of light before they tag you. You can play it
+entirely by ear. Sighted players get a picture made of lights. Both play the
+same game by the same rules.
+
+Everything in it is make-believe. Nobody gets hurt, and a tagged rover is back
+in a moment.
+
+## Start
+
+On Windows, download the installer from the [latest
+release](https://github.com/krperry/led-tank-battle/releases/latest) and run
+it. You do not need Python or an administrator password. The installer is not
+signed, so Windows may warn about it.
+
+To run from the source code instead, install [uv](https://docs.astral.sh/uv/)
+and use:
+
+    uv run main.py
+
+It speaks through JAWS, NVDA or another running screen reader, and uses
+Windows speech if there is none.
+
+New to the game? Open Practice, then Learn the sounds.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
+
+## How to play
+
+1. Press the Space bar to start.
+2. Drive with the arrow keys. You face the way you drive.
+3. Listen for a rival, or look for it. Get into the same row or column.
+4. When its sound has a bell in it, or the lights in front of you turn yellow,
+   press the Space bar.
+5. When you hear three quick chirps, or see a rival with an exclamation mark,
+   get out of its line.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| Arrows | Drive. Up is north and right is east. Hold one to keep moving. |
+| Space bar | Start. Then: send a pulse the way you face. |
+| Z and X | Turn left or right on the spot |
+| G | The way you face |
+| D | Where the rivals are |
+| M | What is around you: the first wall, edge or hazard each way |
+| H | Shields |
+| L | Where you are |
+| S | Score and time |
+| K | Numbers of this round |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+The question keys never change the game.
+
+## Rules
+
+- The field has 9 by 9 squares. You start in the middle of the south side and
+  the rivals start in the north. Turned around, the field is the same, so
+  neither end is better.
+- A pulse flies straight until it meets a wall, the edge or a rival. The next
+  one is ready after 0.6 seconds.
+- Everyone has three shields. A tag takes one and is worth 1 point. Taking the
+  last shield is worth 2 more. Then that rover sits out for about two seconds
+  and comes back with three shields. Nothing can tag it for the next second
+  and a half.
+- A rival drives around, comes after you, or runs away. Before it sends a
+  pulse it stops and warns you. Its pulses fly slower than yours, so you can
+  dodge.
+- Hazards burn a shield when you drive onto one, and another every 1.2 seconds
+  that you stay. Rivals avoid them.
+- Every so often a shield appears somewhere. Drive onto it to pick it up,
+  unless a rival gets there first.
+- A round ends when time is up, or when a side reaches the goal, if there is
+  one.
+
+| Difficulty | A rival moves every | It warns you for |
+|---|---|---|
+| Easy | 0.95 seconds | 1 second |
+| Standard | 0.7 seconds | 0.75 seconds |
+| Challenging | 0.5 seconds | 0.55 seconds |
+
+## Kinds of games
+
+- **Timed round:** two rivals and 2 minutes. Get as many points as you can.
+- **Race to 10 points:** the first side with 10 points wins. The high score is
+  the time you had left out of 5 minutes.
+- **Challenge round:** three quick rivals, more hazards, 2 minutes.
+- **Custom round:** choose the difficulty, rivals, time, goal, walls and
+  hazards.
+- **Practice:** driving, hazards, a rival standing still, a rival that only
+  drives, and dodging. There is no clock and nothing takes your shields.
+
+## Settings
+
+The game remembers your choices and high scores in
+`%APPDATA%\LED Tank Battle`.
+
+- Sounds for blind players: on or off. When off, a game has only the arcade
+  sounds and no speech.
+- Announcements: full, short or off
+- Speakers: stereo or mono. Mono replaces left and right with ticks that you
+  can count.
+
+- Volumes: a master volume and one for each kind of sound. Each can be turned
+  off.
+- Display: brightness, high contrast, full screen. The window can be any size.
+- Opening announcement: on, off, or play it now
+- Try the sound device again: if it did not open at the start
+- Restore the default settings: asks first
+
+Settings change what you hear and see. They never make the game easier. Your
+screen reader sets the volume of the speech.
+
+## Menus
+
+Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape
+goes back. The mouse also works, but is never needed. Leaving the window stops
+the game. When you go on, three ticks count you in.
+
+## Opening announcement
+
+An announcer welcomes you each time the game starts. Any key skips it, and it
+can be turned off or played again in Settings. The words are in
+`assets/announcement.txt`. This makes `assets/welcome.wav` from them:
+
+    uv run make_announcement.py
+
+That uses Windows speech. To use a better voice, record the words and the last
+line as two 16-bit WAV files:
+
+    uv run make_announcement.py --voice words.wav --call shout.wav
+
+The other sounds in it are made by `sounds.py`. There is no music. If the file
+is missing, the game's own speech welcomes you.
+
+## Build the Windows installer
+
+    pwsh -File build.ps1
+
+This compiles the game with PyInstaller, runs a self-test on the result and
+makes `dist/LEDTankBattleSetup-<version>.exe` with Inno Setup 6. The installer
+needs no administrator password, and players do not need Python. If Inno Setup
+is not in `C:\tools\Inno Setup 6`, change the path in `build.ps1`.
+
+The game is made for Windows. The rules, sounds and picture should also work
+on Linux and macOS, but that has not been tried.
+
+## Make a release
+
+1. Set the new version in `main.py` and `pyproject.toml`.
+2. Add a part for it to the top of `CHANGELOG.md`.
+3. Commit and push to `main`.
+4. Run `pwsh -File release.ps1`.
+
+This runs the tests, builds the installer, and publishes it on GitHub with the
+changelog's part as the notes. You need the [GitHub command
+line](https://cli.github.com/).
+
+## Files
+
+- `game.py`: the rules, with no sound, picture or keys
+
+- `engine.py`: the steady clock under the rules
+- `main.py`: this game's keys, words and use of sounds
+- `shell.py`: menus, speech, settings and the window
+- `sounds.py` and `waves.py`: every sound, made from arithmetic
+- `picture.py` and `panel.py`: the drawing
+- `make_announcement.py`, `make_icon.py` and `make_help.py`: make the files in
+  `assets`
+- `tests/`: run with `uv run pytest`
+
+More to read: [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md),
+[TESTING.md](TESTING.md), [CHECKLIST.md](CHECKLIST.md),
+[CHANGELOG.md](CHANGELOG.md) and [ANNOUNCEMENT.md](ANNOUNCEMENT.md).
+
+## License and credits
+
+LED Tank Battle is open source under the [MIT License](LICENSE). It is by Ken
+Perry and builds on [LED Baseball](https://github.com/krperry/led-baseball)
+and [LED Football](https://github.com/krperry/mattal-football).
+
+The installer also contains Python, pygame-ce (LGPL), numpy,
+accessible_output2 and other libraries under their own licenses. Their texts
+are in the `licenses` folder where the game is installed.
+
+This is a new game in the style of the late 1970s. It is not connected with
+Mattel or any other maker, and contains no part of their programs, manuals or
+artwork.

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Tank Battle help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Tank Battle help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Tank Battle by ear</a></li>
+</ul>
+</nav>
+<p>A game of tag for training rovers, in the style of the LED handhelds of the late 1970s. Drive around a small field, find your rivals, line up, and tag them with a harmless pulse of light before they tag you. You can play it entirely by ear. Sighted players get a picture made of lights. Both play the same game by the same rules.</p>
+<p>Everything in it is make-believe. Nobody gets hurt, and a tagged rover is back in a moment.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-tank-battle/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start.</li>
+<li>Drive with the arrow keys. You face the way you drive.</li>
+<li>Listen for a rival, or look for it. Get into the same row or column.</li>
+<li>When its sound has a bell in it, or the lights in front of you turn yellow, press the Space bar.</li>
+<li>When you hear three quick chirps, or see a rival with an exclamation mark, get out of its line.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Drive. Up is north and right is east. Hold one to keep moving.</td></tr>
+<tr><th scope="row">Space bar</th><td>Start. Then: send a pulse the way you face.</td></tr>
+<tr><th scope="row">Z and X</th><td>Turn left or right on the spot</td></tr>
+<tr><th scope="row">G</th><td>The way you face</td></tr>
+<tr><th scope="row">D</th><td>Where the rivals are</td></tr>
+<tr><th scope="row">M</th><td>What is around you: the first wall, edge or hazard each way</td></tr>
+<tr><th scope="row">H</th><td>Shields</td></tr>
+<tr><th scope="row">L</th><td>Where you are</td></tr>
+<tr><th scope="row">S</th><td>Score and time</td></tr>
+<tr><th scope="row">K</th><td>Numbers of this round</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>The field has 9 by 9 squares. You start in the middle of the south side and the rivals start in the north. Turned around, the field is the same, so neither end is better.</li>
+<li>A pulse flies straight until it meets a wall, the edge or a rival. The next one is ready after 0.6 seconds.</li>
+<li>Everyone has three shields. A tag takes one and is worth 1 point. Taking the last shield is worth 2 more. Then that rover sits out for about two seconds and comes back with three shields. Nothing can tag it for the next second and a half.</li>
+<li>A rival drives around, comes after you, or runs away. Before it sends a pulse it stops and warns you. Its pulses fly slower than yours, so you can dodge.</li>
+<li>Hazards burn a shield when you drive onto one, and another every 1.2 seconds that you stay. Rivals avoid them.</li>
+<li>Every so often a shield appears somewhere. Drive onto it to pick it up, unless a rival gets there first.</li>
+<li>A round ends when time is up, or when a side reaches the goal, if there is one.</li></ul>
+<table><thead><tr><th scope="col">Difficulty</th><th scope="col">A rival moves every</th><th scope="col">It warns you for</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>0.95 seconds</td><td>1 second</td></tr>
+<tr><th scope="row">Standard</th><td>0.7 seconds</td><td>0.75 seconds</td></tr>
+<tr><th scope="row">Challenging</th><td>0.5 seconds</td><td>0.55 seconds</td></tr></tbody></table>
+<h2 id="kinds-of-games">Kinds of games</h2>
+<ul><li><strong>Timed round:</strong> two rivals and 2 minutes. Get as many points as you can.</li>
+<li><strong>Race to 10 points:</strong> the first side with 10 points wins. The high score is the time you had left out of 5 minutes.</li>
+<li><strong>Challenge round:</strong> three quick rivals, more hazards, 2 minutes.</li>
+<li><strong>Custom round:</strong> choose the difficulty, rivals, time, goal, walls and hazards.</li>
+<li><strong>Practice:</strong> driving, hazards, a rival standing still, a rival that only drives, and dodging. There is no clock and nothing takes your shields.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Tank Battle</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li></ul>
+<ul><li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Tank Battle by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play the four headings, then the sounds of rival 1.</li>
+<li>Go back and open Driving. Press Space to start. Drive around, and press M to hear what is around you.</li>
+<li>Open A rival standing still. Move until you hear a bell in its hum. Then press Space.</li>
+<li>Open A moving rival and do the same.</li>
+<li>Open Dodging. When you hear three quick chirps, step out of the line.</li></ol>
+<h3 id="high-is-north">High is north</h3>
+<p>Everywhere in this game a higher or rising sound means north, and a lower or falling one means south. West is left and east is right. Directions never turn with your rover.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">You drive</th><td>Two motor pips. Higher farther north. The side is where you are on the field.</td><td>Ticks count from the middle</td></tr>
+<tr><th scope="row">You come back</th><td>Three starting beeps, then the pips of the square you are on</td><td>The same</td></tr>
+<tr><th scope="row">You turn</th><td>Rising: north. Falling: south. Level: west or east.</td><td>Low ticks before: west. High ticks after: east.</td></tr>
+<tr><th scope="row">Rival 1</th><td>A low hum</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Rival 2</th><td>Two quick beeps</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Rival 3</th><td>A high warble</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A rival is north or south of you</th><td>Its sound is higher or lower</td><td>The same</td></tr>
+<tr><th scope="row">A rival is near</th><td>Its sound comes more often</td><td>The same</td></tr>
+<tr><th scope="row">You are lined up with it</th><td>A bell in its sound</td><td>The same</td></tr>
+<tr><th scope="row">A rival behind a wall</th><td>A dull thud every 1.4 seconds, on its side. No height.</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A rival is about to send a pulse</th><td>Three quick rising chirps</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Its pulse comes</th><td>A buzz for each square, higher as it gets nearer</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You are tagged</th><td>A falling crash</td><td>The same</td></tr>
+<tr><th scope="row">Your last shield is gone</th><td>Three falling notes</td><td>The same</td></tr>
+<tr><th scope="row">Your pulse</th><td>A falling chirp, then a soft note for each square</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">It hits a wall</th><td>A dull hiss</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You tag a rival</th><td>Two rising bells. Four when it was the last shield.</td><td>The same</td></tr>
+<tr><th scope="row">A pulse has no effect</th><td>Two low bells</td><td>The same</td></tr>
+<tr><th scope="row">A hazard on the next square</th><td>A crackle: high for north, low for south, or on its side</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The hazard burns you</th><td>A rough hiss</td><td>The same</td></tr>
+<tr><th scope="row">A shield to pick up</th><td>Two small bells every 1.6 seconds, while no wall hides it</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A bump</th><td>A thud for a wall, a buzz for a rival</td><td>The same</td></tr>
+<tr><th scope="row">Clock</th><td>A thin tick at 30 and 10 seconds, and in the last 5</td><td>The same</td></tr></tbody></table>
+<p>Warnings and rivals' pulses have a channel of their own, louder than the rest. Two rivals never sound at the same instant. A rival in sight is heard as soon as it moves.</p>
+<h3 id="hidden-is-hidden-for-everyone">Hidden is hidden, for everyone</h3>
+<p>When a wall is between you and a rival, sighted players do not see it on the field. They see one light that says left, middle or right. You hear the same: a dull thud on that side, and no more. A pulse or a shield behind a wall is not shown or heard either.</p>
+<h3 id="lining-up">Lining up</h3>
+<ol><li>Listen to which way is shorter. If the rival is nearly straight north, its sound is almost in the middle. Move toward its side until it is in the middle.</li>
+<li>Then it is north or south of you. If its sound has no bell, face it: drive one step toward it, or use Z and X.</li>
+<li>The bell also tells you that no wall is in between.</li></ol>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Four turns.</strong> Press X four times and name each heading before you press G.</li>
+<li><strong>Bell hunt.</strong> With a rival standing still, find the bell from the north, east, south and west side.</li>
+<li><strong>Across the field.</strong> In Hazards practice, reach the north side with no burn.</li>
+<li><strong>Dodge ten.</strong> In Dodging, let ten pulses go by.</li>
+<li><strong>Turn and tag.</strong> Tag a moving rival using only Z, X and Space.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-tank-battle/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
