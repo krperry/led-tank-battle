@@ -1,9 +1,12 @@
 """LED Tank Battle, for blind and sighted players. Run: uv run main.py"""
 import pygame
 
+import handheld
 import shell
 from game import (EAST, LEVELS, LIVE, NORTH, OVER, READY, SHIELDS, SHOW,
                   SIZE, SOUTH, WAY_NAMES, WAYS, WEST, Game, Rules, distance)
+from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
+                      OriginalFirst, lessons, newer, or_original)
 from picture import Field
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -57,20 +60,31 @@ GUIDE = [
 ]
 
 
-class App(Shell):
+class App(OriginalFirst, Shell):
     NAME = "LED Tank Battle"
-    VERSION = "1.0.1"                    # keep the same as pyproject.toml
+    VERSION = "1.1.0"                    # keep the same as pyproject.toml
     CHANNELS = {
+        "ticking": "Clock volume",
         "danger": "Danger volume", "rival 0": "Rival volume",
         "rival 1": "Rival volume", "rival 2": "Rival volume",
         "rover": "Rover volume", "heading": "Rover volume",
         "pulse": "Pulse volume", "hazard": "Hazard volume",
         "pickup": "Pickup volume", "clock": "Clock volume",
         "arcade": "Score volume"}
+    ALWAYS = ("arcade", "ticking",)       # what the original sounds like
     VOLUME_LINES = ("Danger volume", "Rival volume", "Rover volume",
                     "Pulse volume", "Hazard volume", "Pickup volume",
                     "Clock volume", "Score volume")
+    HANDHELD = handheld.Handheld
+    KINDS = {ORIGINAL: "",
+             "new, timed round": "Timed round",
+             "new, race to 10 points": "Race to 10 points",
+             "new, challenge": "Challenge round",
+             "new, custom": "Start the custom round"}
+    AGAIN = ("Start this round again",)
     OPTIONS = {
+        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **handheld.OPTIONS,
         "Difficulty": (tuple(LEVELS), "standard"),
         "Rivals": (("1", "2", "3"), "2"),
         "Seconds to play": (("60", "120", "180", "300"), "120"),
@@ -87,25 +101,29 @@ class App(Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Timed round", "Race to 10 points", "Challenge round",
-                      "Custom round", "Practice", "High scores", "Settings",
-                      "Help"],
-        "Custom round": ["Start the custom round", "Difficulty", "Rivals",
-                         "Seconds to play", "First to", "Walls", "Hazards"],
-        "Practice": ["Driving", "Hazards practice", "A rival standing still",
-                     "A moving rival", "Dodging", LEARN, QUIZ,
-                     "Practice guide"],
-        "Help": [LEARN, "How to play", "Full help page", "About"],
+        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
+        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
+        MORE: [
+            "Difficulty", "Rivals", "Seconds to play", "First to", "Walls",
+            "Hazards"],
+        DRILLS: [
+            "Driving", "Hazards practice", "A rival standing still",
+            "A moving rival", "Dodging", "Practice guide"],
+        "Help": [
+            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this round again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": HELP, "Practice guide": GUIDE,
-        "About": [f"{NAME}, version {VERSION}. A new game of tag in the "
-                  "style of the LED handhelds of the late 1970s. It is not a "
-                  "copy of any of them, and is not connected with their "
-                  "makers. The source code is at "
-                  "github.com/krperry/led-tank-battle."]}
+        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "Practice guide": GUIDE,
+        "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
+                  "Electronics Armor Battle of 1978, made again from its "
+                  "manual and videos, and has newer rounds too. It is "
+                  "fan-made and is not connected with its makers. The "
+                  "source code is at github.com/krperry/led-tank-battle."]}
     RECORDS = {
+        **handheld.RECORDS,
         "timed": "Timed round: {} points",
         "race": "Race to 10 points: won with {} seconds left",
         "challenge": "Challenge round: {} points"}
@@ -123,7 +141,7 @@ class App(Shell):
         super().__init__(panel=Field, **more)
 
     # ---- starting --------------------------------------------------------
-    def actions(self):
+    def newer_actions(self):
         c = self.chosen
 
         def practice(words, **rules):
@@ -155,6 +173,7 @@ class App(Shell):
             "Dodging": practice("Dodging. ", rivals=1, walls=0, tame=False),
             "Start this round again": lambda: self.start(*self.restart)}
 
+    @newer
     def start(self, rules, words="", record="", seed=None):
         self.restart = (rules, words, record)
         self.record, self.later = record, []
@@ -162,11 +181,12 @@ class App(Shell):
                          else seed)
         self.begin(f"{words}You face north. Press Space to start.")
 
-    def try_out(self):
+    def try_newer(self):
         self.start(Rules(), seed=1)
         self.game.begin()
 
     # ---- keys ------------------------------------------------------------
+    @or_original
     def game_key(self, key):
         g = self.game
         ask = {pygame.K_s: self.score_text, pygame.K_h: self.shields_text,
@@ -196,21 +216,25 @@ class App(Shell):
             g.turn(key == pygame.K_x)
         self.show_events()
 
+    @or_original
     def game_key_up(self, key):
         if key in self.held:
             self.held.remove(key)
             self.game.hold(ARROWS[self.held[-1]] if self.held else None)
         self.show_events()
 
+    @or_original
     def let_go(self):
         self.held = []
         if self.game:
             self.game.held = self.game.tapped = None
 
     # ---- time ------------------------------------------------------------
+    @or_original
     def busy(self):
         return self.game is not None and self.game.state in (LIVE, SHOW)
 
+    @or_original
     def advance(self, seconds):
         g = self.game
         for item in list(self.later):
@@ -256,6 +280,7 @@ class App(Shell):
         return self.game.arena.sees(self.game.player.place, place)
 
     # ---- what happened ---------------------------------------------------
+    @or_original
     def show_events(self):
         for kind, *details in self.game.take_events() if self.game else ():
             handler = getattr(self, "on_" + kind.replace(" ", "_"), None)
@@ -452,16 +477,19 @@ class App(Shell):
                 f"{plural(t.tagged, 'time')}. "
                 f"{plural(t.pickups, 'shield')} picked up.")
 
+    @or_original
     def go_on_text(self):
         return ("Press Enter for the menu." if self.game.state == OVER
                 else "Press Space to start.")
 
+    @or_original
     def score_line(self):
         if self.game.rules.endless:
             return f"{self.points_text()}   {self.heading_text()}"
         return (f"{self.score_text()}   {self.shields_text()}   "
                 f"{self.heading_text()}")
 
+    @or_original
     def prompt(self):
         g = self.game
         if g.state in (OVER, READY):
@@ -472,6 +500,7 @@ class App(Shell):
             return "Lined up: press Space"
         return "You sit out for a moment" if g.state == SHOW else ""
 
+    @or_original
     def what_to_do(self):
         g = self.game
         if g.state == OVER:
@@ -486,6 +515,7 @@ class App(Shell):
                 "chirps, get out of the way.")
 
     # ---- the sound lessons -----------------------------------------------
+    @lessons
     def learn_items(self):
         """Every sound: its name, channel, maker, details and side."""
         items = [(f"You face {WAY_NAMES[way]}", "heading", "heading",
@@ -543,6 +573,7 @@ class App(Shell):
             ("The round is over", "arcade", "over", (), 0)]
 
     # ---- picture ---------------------------------------------------------
+    @or_original
     def board_view(self):
         g = self.game
         rivals = tuple(
@@ -555,6 +586,7 @@ class App(Shell):
                 g.pickup if g.pickup_seen else None, tuple(g.scores),
                 int(g.clock + 0.99), g.reload > 0)
 
+    @or_original
     def draw_board(self, surface):
         self.panel.draw(surface, self.game)
 

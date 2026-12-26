@@ -4,10 +4,26 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Learn the sounds. Play the four
-   headings, then the sounds of rival 1.
+1. In Options, set Speed to half speed, Mines to 2, and turn off The enemy
+   fires back. Choose Play.
+2. The game tells your corner and the way to the enemy. Press the Space bar.
+3. Your step has a note for its row, and the enemy too. If both are the same,
+   you are in its row. If the enemy is in the middle, you are in its column.
+4. If the buzzer sounds, a mine is beside you. Go back and try another way. M
+   tells where it sounded.
+5. Two bells mean that you are beside the enemy. Hold the Space bar and press
+   the arrow toward it.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   the four headings, then the sounds of rival 1.
 2. Go back and open Driving. Press Space to start. Drive around, and press M
    to hear what is around you.
 3. Open A rival standing still. Move until you hear a bell in its hum. Then
@@ -120,7 +136,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-tank-battle/issues).

@@ -1,32 +1,53 @@
 # Research
 
-LED Tank Battle is a new design. This says what was read about the handhelds
-that inspired it, and what is different on purpose.
+The game that Play starts is Mattel's Armor Battle of 1978. This says what is
+known about it, how it was found, and what is a guess.
 
 ## Sources
 
-Read on 24 December 2026:
+Read on 24 and 25 December 2026:
 
+- **Manual:** [Internet
+  Archive](https://archive.org/details/manuals-handheld-games-Mattel-ArmorBattle)
+- **Video:** [YouTube,
+  zyiM7Ycb6A4](https://www.youtube.com/watch?v=zyiM7Ycb6A4), without sound,
+  used for the field
+- **Video:** [YouTube,
+  xTR0wF575WI](https://www.youtube.com/watch?v=xTR0wF575WI), Tim's Tiny
+  Arcade, used for how a whole game goes
 - [Handheld Empire's list of Mattel
   games](https://handheldempire.com/manufacturer.jsp?manufacturer=40)
 
-Not available to the program that did the research, so nothing here relies on
-them:
+## How it plays
 
-- [MobyGames on Armor
-  Battle](https://www.mobygames.com/game/144676/armor-battle/)
-- [Toy Tales on the 1979 Mattel Electronics
-  catalogue](https://toytales.ca/mattel-electronics-catalogue-1979/)
+| Fact | Finding | Source |
+|---|---|---|
+| Lights | 5 columns by 4 rows, and 2 digits | manual, videos |
+| Start | your tank in a corner; the target blinks | manual, videos |
+| Mines | 4, and they cannot be seen | manual |
+| Buzzer | sounds beside a mine | manual |
+| Hitting a mine | a sharp buzz, and back to the start; the tenth ends the game | manual |
+| Firing | the fire button together with an arrow toward a target beside you | manual |
+| The enemy | fires after three warning beeps | manual |
+| Time | 99 seconds; it stops after each hit | manual |
 
-## What the sources say
+## Guesses
 
-Mattel sold an LED handheld named Armor Battle. Handheld Empire gives model
-2938, 1978, for one player, with one 9-volt battery. No source that could be
-read describes its rules.
+- The warning beeps come every half second here.
+- The buzzer sounds for a mine above, below, left or right of you, and not for
+  a diagonal one.
+- The mines never block every way to the enemy.
+- The notes of all sounds. Speech covers them in the video.
 
-## Different on purpose
+## Not in the original
 
-Everything about play is an original choice for this game:
+- Other speeds, 2, 3 or 6 mines, and an enemy that does not fire
+- The sounds that tell a blind player what the lights show, and all speech.
+  One setting turns them off.
+
+## The new kinds of game
+
+They are not from any handheld. These are their own ideas:
 
 - Tag with harmless pulses, where everyone comes back
 - A field that is different each time and the same from both ends
@@ -46,5 +67,6 @@ Everything about play is an original choice for this game:
   Football, by the same author, under the MIT License.
 - **Icon:** drawn by `picture.py`.
 
-No program, manual, picture or sound of an old handheld was copied or run for
-this game.
+No program, picture or recording of the handheld is in this game. Its sounds
+are made again from arithmetic. The manual and the videos were only used to
+learn how it plays.

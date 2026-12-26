@@ -1,13 +1,14 @@
 # LED Tank Battle
 
-A game of tag for training rovers, in the style of the LED handhelds of the
-late 1970s. Drive around a small field, find your rivals, line up, and tag
-them with a harmless pulse of light before they tag you. You can play it
-entirely by ear. Sighted players get a picture made of lights. Both play the
-same game by the same rules.
+Mattel's Armor Battle of 1978, made again for blind and sighted players. You
+can play it entirely by ear. Sighted players get a field made of lights. Both
+play the same game by the same rules.
 
-Everything in it is make-believe. Nobody gets hurt, and a tagged rover is back
-in a moment.
+Find a way through hidden mines and hit as many enemy tanks as you can in 99
+seconds.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -24,10 +25,73 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+The field has 5 columns and 4 rows. You start in a corner. The enemy stands
+somewhere else. There are 4 mines, and nobody can see them.
+
+Press Space to start the clock. Each press of an arrow is one step. Your steps
+have a note for the row, low at the bottom and high at the top, and you hear
+the column from left to right.
+
+The buzzer sounds when a mine is right beside you: above, below, left or
+right. It does not say on which side. Try another way.
+
+On a mine your tank blows up and goes back to its corner. The mines stay where
+they are, so remember them. After 10 mines the game ends.
+
+The enemy is a double beep about once a second. Its note is that of its row,
+and it comes from the left or right, as seen from your tank.
+
+Two bells mean that you are beside the enemy. Hold Space and press the arrow
+toward it to fire. Be quick! After three warning beeps it fires at you, and
+you are back in your corner.
+
+Each hit is a point, and the clock stops. Then there is a new field with new
+mines. Press Space to go on.
+
+To ask: E for the way to the enemy, L for your place, M for the mines that you
+know and where the buzzer sounded, S for the score and time, and G for
+everything.
+
+| Key | What it does |
+|---|---|
+| Space bar | Start the clock, also after each hit |
+| Arrows | One step for each press |
+| Hold Space bar and press an arrow | Fire that way |
+| E | The way to the enemy |
+| L | Your place |
+| M | The mines you know, and where the buzzer sounded |
+| S | Score and time |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** regular, half speed, 50 percent faster or super fast
+- **Mines:** 4, 2, 3 or 6
+- **The enemy fires back:** on or off
+
+Only games with the original's own choices, which are named first, count for
+its high scores.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Press the Space bar to start.
 2. Drive with the arrow keys. You face the way you drive.
@@ -37,7 +101,7 @@ New to the game? Open Practice, then Learn the sounds.
 5. When you hear three quick chirps, or see a rival with an exclamation mark,
    get out of its line.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -57,7 +121,7 @@ New to the game? Open Practice, then Learn the sounds.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new kinds
 
 - The field has 9 by 9 squares. You start in the middle of the south side and
   the rivals start in the north. Turned around, the field is the same, so
@@ -84,7 +148,7 @@ The question keys never change the game.
 | Standard | 0.7 seconds | 0.75 seconds |
 | Challenging | 0.5 seconds | 0.55 seconds |
 
-## Kinds of games
+## The new kinds of games
 
 - **Timed round:** two rivals and 2 minutes. Get as many points as you can.
 - **Race to 10 points:** the first side with 10 points wins. The high score is
@@ -163,7 +227,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -188,6 +255,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

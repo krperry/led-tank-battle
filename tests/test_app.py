@@ -296,12 +296,14 @@ def test_sitting_out_is_told(app):
 
 
 def test_every_kind_of_round_starts_and_draws(app):
-    for page in ("Main menu", "Custom round", "Practice"):
-        for line in main.App.PAGES[page]:
+    kinds = [*main.App.KINDS, *main.App.PAGES.get(main.DRILLS, [])]
+    for kind in kinds:
+        for line in ("Play" if kind in main.App.KINDS else kind,):
+            app.chosen[main.KIND] = (kind if line == "Play" else
+                                     main.ORIGINAL)
             if line in app.actions():
                 app.leave_game()
-                app.page, app.choice = page, main.App.PAGES[page].index(line)
-                app.key(pygame.K_RETURN)
+                app.actions()[line]()
                 assert app.page == "game", line
                 press(app, pygame.K_SPACE)
                 run_for(app, 3)

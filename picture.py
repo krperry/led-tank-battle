@@ -1,6 +1,7 @@
 """Draws the training field, its lights and its numbers."""
 import pygame
 
+import classic
 from game import EAST, NORTH, SIZE, SOUTH, WEST, add
 from panel import BLACK, OFF, RED, WHITE, YELLOW, Panel
 
@@ -118,6 +119,25 @@ class Field(Panel):
                              (115 + i * 36, 220, 28, 28))
         self.text(surface, "READY" if game.reload <= 0 else "RELOADING",
                   (165, 300), 20, YELLOW if game.reload <= 0 else WHITE)
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Five columns by four rows, and two digits."""
+        def place(where):
+            return 600 + (where[0] - 2) * 130, 590 - where[1] * 120
+
+        self.window(surface, (600, 24), "", f"{game.digits:2d}", 28)
+        pygame.draw.rect(surface, WHITE, (270, 165, 660, 485), 3)
+        for row in range(classic.ROWS):
+            for column in range(classic.COLUMNS):
+                self.light(surface, place((column, row)), "off")
+        if game.ticks // 25 % 2 == 0 or game.state == classic.OVER:
+            self.light(surface, place(game.target), "diamond", YELLOW, 24)
+        self.light(surface, place(game.tank), "dot", RED, 26)
+        for y, name, value in ((300, "TARGETS", game.score),
+                               (420, "MINES HIT", game.blown_up)):
+            self.text(surface, name, (1040, y), 20)
+            self.text(surface, str(value), (1040, y + 36), 34)
 
 
 def draw_icon(big: pygame.Surface) -> None:

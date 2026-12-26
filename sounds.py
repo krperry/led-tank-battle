@@ -168,6 +168,70 @@ def over() -> np.ndarray:
                 pulse(196, 0.7, 0.55, 0.4, 0.03))
 
 
+# ---- the original game ---------------------------------------------------
+FOUR_ROWS = (220, 330, 494, 740)         # from the bottom to the top
+
+
+def tank_step(row: int) -> np.ndarray:
+    return mix(soft(FOUR_ROWS[row], 0.08, 0.6), noise(0.05, 0.25, 0.005, 12))
+
+
+def enemy_tank(row: int) -> np.ndarray:
+    part = pulse(FOUR_ROWS[row], 0.05, 0.45, 0.2)
+    return join(part, silence(0.04), part)
+
+
+def in_range() -> np.ndarray:
+    return join(bell(1568, 0.05, 0.8), bell(2093, 0.09, 0.8))
+
+
+def back_home(row: int) -> np.ndarray:
+    return join(silence(0.4), tank_step(row), silence(0.05), tank_step(row))
+
+
+def no_way() -> np.ndarray:
+    return join(soft(75, 0.05, 0.8), silence(0.02), soft(75, 0.05, 0.8))
+
+
+# These stand for the sounds of 1978. The manual tells what they were like.
+def clock_tick() -> np.ndarray:
+    return pulse(1900, 0.007, 0.35, 0.5)
+
+
+def mine_near() -> np.ndarray:
+    """The warning buzzer."""
+    return pulse(140, 0.3, 0.45, 0.5)
+
+
+def mine_blows() -> np.ndarray:
+    """A sharp buzz."""
+    turn = [pulse(note, 0.012, 0.5, 0.5) for note in (1900, 640)]
+    return join(*(turn * 16))
+
+
+def enemy_warns() -> np.ndarray:
+    return pulse(1000, 0.1, 0.45, 0.5)
+
+
+def enemy_shot() -> np.ndarray:
+    """A sharp, high beep."""
+    return pulse(2600, 0.35, 0.4, 0.5)
+
+
+def shot_misses() -> np.ndarray:
+    return pulse(400, 0.09, 0.4, 0.5)
+
+
+def target_tune() -> np.ndarray:
+    return join(*(pulse(note, 0.1, 0.4, 0.5)
+                  for note in (1047, 1319, 1568, 2093, 1568, 2093)))
+
+
+def final_tune() -> np.ndarray:
+    return join(*(pulse(note, 0.16, 0.4, 0.5)
+                  for note in (1568, 1319, 1047, 1319, 1047, 784)))
+
+
 # ---- the opening announcement --------------------------------------------
 def intro_start() -> np.ndarray:
     """A rover starts up and drives closer."""
