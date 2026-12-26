@@ -24,11 +24,12 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-games">The new kinds of games</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Tank Battle by ear</a></li>
@@ -36,7 +37,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Mattel's Armor Battle of 1978, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a field made of lights. Both play the same game by the same rules.</p>
 <p>Find a way through hidden mines and hit as many enemy tanks as you can in 99 seconds.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-tank-battle/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -63,22 +64,29 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
 <li><strong>Mines:</strong> 4, 2, 3 or 6</li>
 <li><strong>The enemy fires back:</strong> on or off</li></ul>
 <p>Only games with the original's own choices, which are named first, count for its high scores.</p>
 <p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
-<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game. Their practice is in Options, under Practice.</p>
 <ol><li>Press the Space bar to start.</li>
 <li>Drive with the arrow keys. You face the way you drive.</li>
 <li>Listen for a rival, or look for it. Get into the same row or column.</li>
 <li>When its sound has a bell in it, or the lights in front of you turn yellow, press the Space bar.</li>
 <li>When you hear three quick chirps, or see a rival with an exclamation mark, get out of its line.</li></ol>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Drive. Up is north and right is east. Hold one to keep moving.</td></tr>
 <tr><th scope="row">Space bar</th><td>Start. Then: send a pulse the way you face.</td></tr>
 <tr><th scope="row">Z and X</th><td>Turn left or right on the spot</td></tr>
@@ -93,7 +101,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li>The field has 9 by 9 squares. You start in the middle of the south side and the rivals start in the north. Turned around, the field is the same, so neither end is better.</li>
 <li>A pulse flies straight until it meets a wall, the edge or a rival. The next one is ready after 0.6 seconds.</li>
 <li>Everyone has three shields. A tag takes one and is worth 1 point. Taking the last shield is worth 2 more. Then that rover sits out for about two seconds and comes back with three shields. Nothing can tag it for the next second and a half.</li>
@@ -104,7 +112,7 @@ li { margin: .4rem 0; }
 <table><thead><tr><th scope="col">Difficulty</th><th scope="col">A rival moves every</th><th scope="col">It warns you for</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>0.95 seconds</td><td>1 second</td></tr>
 <tr><th scope="row">Standard</th><td>0.7 seconds</td><td>0.75 seconds</td></tr>
 <tr><th scope="row">Challenging</th><td>0.5 seconds</td><td>0.55 seconds</td></tr></tbody></table>
-<h2 id="the-new-kinds-of-games">The new kinds of games</h2>
+<h2 id="the-extended-games">The extended games</h2>
 <ul><li><strong>Timed round:</strong> two rivals and 2 minutes. Get as many points as you can.</li>
 <li><strong>Race to 10 points:</strong> the first side with 10 points wins. The high score is the time you had left out of 5 minutes.</li>
 <li><strong>Challenge round:</strong> three quick rivals, more hazards, 2 minutes.</li>
@@ -131,9 +139,9 @@ li { margin: .4rem 0; }
 <li>Your step has a note for its row, and the enemy too. If both are the same, you are in its row. If the enemy is in the middle, you are in its column.</li>
 <li>If the buzzer sounds, a mine is beside you. Go back and try another way. M tells where it sounded.</li>
 <li>Two bells mean that you are beside the enemy. Hold the Space bar and press the arrow toward it.</li></ol>
-<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
-<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
-<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the four headings, then the sounds of rival 1.</li>
+<p>F1 tells you what to do at any time. The rest of this page is about the extended games. Their practice is in Options, under Practice, when Game type is extended.</p>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>In the main menu, set Game type to extended. In Help, open Learn the sounds. Play the four headings, then the sounds of rival 1.</li>
 <li>Go back and open Driving. Press Space to start. Drive around, and press M to hear what is around you.</li>
 <li>Open A rival standing still. Move until you hear a bell in its hum. Then press Space.</li>
 <li>Open A moving rival and do the same.</li>

@@ -16,14 +16,14 @@ other, and playing by ear is not an easier game.
 5. Two bells mean that you are beside the enemy. Hold the Space bar and press
    the arrow toward it.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   the four headings, then the sounds of rival 1.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play the four headings, then the sounds of rival 1.
 2. Go back and open Driving. Press Space to start. Drive around, and press M
    to hear what is around you.
 3. Open A rival standing still. Move until you hear a bell in its hum. Then

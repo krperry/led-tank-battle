@@ -5,8 +5,10 @@ import handheld
 import shell
 from game import (EAST, LEVELS, LIVE, NORTH, OVER, READY, SHIELDS, SHOW,
                   SIZE, SOUTH, WAY_NAMES, WAYS, WEST, Game, Rules, distance)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import (SPEED_OPTION, OriginalFirst, lessons, newer,
+                      or_original)
 from picture import Field
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -62,7 +64,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Tank Battle"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "ticking": "Clock volume",
         "danger": "Danger volume", "rival 0": "Rival volume",
@@ -76,14 +78,17 @@ class App(OriginalFirst, Shell):
                     "Pulse volume", "Hazard volume", "Pickup volume",
                     "Clock volume", "Score volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, timed round": "Timed round",
-             "new, race to 10 points": "Race to 10 points",
-             "new, challenge": "Challenge round",
-             "new, custom": "Start the custom round"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Timed round", "Race to 10 points", "Challenge round",
+                   "Custom round")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*SPEED_OPTION, *handheld.OPTIONS],
+        EXTENDED: ["Difficulty", "Rivals", "Seconds to play", "First to",
+                   "Walls", "Hazards", DRILLS]}
     AGAIN = ("Start this round again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **choices(GAMES), **SPEED_OPTION,
         **handheld.OPTIONS,
         "Difficulty": (tuple(LEVELS), "standard"),
         "Rivals": (("1", "2", "3"), "2"),
@@ -101,21 +106,16 @@ class App(OriginalFirst, Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Difficulty", "Rivals", "Seconds to play", "First to", "Walls",
-            "Hazards"],
         DRILLS: [
             "Driving", "Hazards practice", "A rival standing still",
             "A moving rival", "Dodging", "Practice guide"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this round again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
                   "Electronics Armor Battle of 1978, made again from its "
@@ -158,7 +158,7 @@ class App(OriginalFirst, Shell):
             "Challenge round": lambda: self.start(
                 Rules("challenging", 3, hazards=3), "Challenge round. ",
                 "challenge"),
-            "Start the custom round": lambda: self.start(Rules(
+            "Custom round": lambda: self.start(Rules(
                 c["Difficulty"], int(c["Rivals"]),
                 float(c["Seconds to play"]),
                 int(goal) if goal.isdigit() else 0,

@@ -11,7 +11,8 @@ import shell
 from classic import (BETWEEN, COLUMNS, CORNERS, DOWN, FIELD, LEFT, LIVE,
                      OVER, READY, RIGHT, ROWS, UP, WAYS, Original, Rules,
                      beside, step)
-from original import KIND, SPEED
+from gamemenu import TYPE
+from original import SPEED
 
 
 def field(mines=(), tank=(0, 0), target=(4, 3)):
@@ -140,13 +141,13 @@ def app(tmp_path):
     return app
 
 
-def test_play_starts_the_original_unless_another_kind_is_chosen(tmp_path):
+def test_play_starts_the_original_unless_extended_is_chosen(tmp_path):
     app = make_app(tmp_path)
     app.welcoming = False
     app.key(pygame.K_RETURN)
     assert app.original and app.game.rules == Rules()
     app.leave_game()
-    app.chosen[KIND] = list(main.App.KINDS)[1]
+    app.chosen[TYPE] = main.EXTENDED
     app.actions()["Play"]()
     assert app.original is None and app.HINT == main.App.HINT
 

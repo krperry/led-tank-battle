@@ -295,17 +295,17 @@ def test_sitting_out_is_told(app):
     assert heard(app, "step")[-1][2] == app.game.player.place[1]
 
 
+ALL_GAMES = [*(name for names in main.App.GAMES.values()
+               for name in names), *main.App.PAGES[main.DRILLS]]
+
+
 def test_every_kind_of_round_starts_and_draws(app):
-    kinds = [*main.App.KINDS, *main.App.PAGES.get(main.DRILLS, [])]
-    for kind in kinds:
-        for line in ("Play" if kind in main.App.KINDS else kind,):
-            app.chosen[main.KIND] = (kind if line == "Play" else
-                                     main.ORIGINAL)
-            if line in app.actions():
-                app.leave_game()
-                app.actions()[line]()
-                assert app.page == "game", line
-                press(app, pygame.K_SPACE)
-                run_for(app, 3)
-                press(app, pygame.K_SPACE)
-                app.draw()
+    for line in ALL_GAMES:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            press(app, pygame.K_SPACE)
+            run_for(app, 3)
+            press(app, pygame.K_SPACE)
+            app.draw()

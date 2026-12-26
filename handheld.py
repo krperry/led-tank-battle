@@ -35,7 +35,7 @@ HELP = [
     "To ask: E for the way to the enemy, L for your place, M for the mines "
     "that you know and where the buzzer sounded, S for the score and time, "
     "and G for everything.",
-    "Options changes the speed, the mines and the enemy. Kind of game has "
+    "Options changes the speed, the mines and the enemy. Game type has "
     f"the newer rounds. {INDICATORS}, in Settings, turns the added sounds and "
     "speech off.",
 ]

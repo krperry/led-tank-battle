@@ -1,6 +1,6 @@
 [project]
 name = "led-tank-battle"
-version = "1.1.0"
+version = "1.2.0"
 description = "Accessible LED rover tag game for blind and sighted players"
 license = "MIT"
 requires-python = ">=3.10"

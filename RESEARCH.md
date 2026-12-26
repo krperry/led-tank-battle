@@ -45,7 +45,7 @@ Read on 24 and 25 December 2026:
 - The sounds that tell a blind player what the lights show, and all speech.
   One setting turns them off.
 
-## The new kinds of game
+## The extended games
 
 They are not from any handheld. These are their own ideas:
 
