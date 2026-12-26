@@ -172,6 +172,19 @@ The question keys never change the game.
 - **Practice:** driving, hazards, a rival standing still, a rival that only
   drives, and dodging. There is no clock and nothing takes your shields.
 
+## Options of the extended games
+
+The Custom round uses these. The other rounds have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first standard.
+- **Rivals:** 1, 2 or 3. At first 2.
+- **Seconds to play:** 60, 120, 180 or 300. At first 120.
+- **First to:** no goal; 5 points; 10 points; 20 points. At first no goal.
+- **Walls:** few; some; many. At first some.
+- **Hazards:** on at first
+- **Practice:** Driving; Hazards practice; A rival standing still; A moving
+  rival; Dodging; Practice guide.
+
 ## Settings
 
 The game remembers your choices and high scores in
