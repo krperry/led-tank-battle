@@ -190,8 +190,10 @@ The Custom round uses these. The other rounds have settings of their own.
 The game remembers your choices and high scores in
 `%APPDATA%\LED Tank Battle`.
 
-- Sounds for blind players: on or off. When off, a game has only the arcade
+- Sounds for blind players: on or off. When off, a game has only the game
   sounds and no speech.
+- Game sounds: on or off. These are all the other sounds in a game. When off,
+  the sounds for blind players and the opening announcement do not change.
 - Announcements: full, short or off
 - Speakers: stereo or mono. Mono replaces left and right with ticks that you
   can count.
