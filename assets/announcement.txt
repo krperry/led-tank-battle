@@ -1,5 +1,5 @@
-Welcome to LED Tank Battle! The minefield of nineteen seventy-eight is
-back, in little red lights. The mines are hidden from everyone. Listen for
-the buzzer, find a way through, and hit the enemy before it hits you.
+Welcome to LED Tank Battle! The minefield of nineteen seventy-eight is back,
+in little red lights. The mines are hidden from everyone. Find a way through,
+and hit the enemy before it hits you.
 
 Ninety-nine seconds. Roll out!
