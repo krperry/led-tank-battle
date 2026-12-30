@@ -64,7 +64,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Tank Battle"
-    VERSION = "1.3.0"                    # keep the same as pyproject.toml
+    VERSION = "1.4.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "ticking": "Clock volume",
         "danger": "Danger volume", "rival 0": "Rival volume",
