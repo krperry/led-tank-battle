@@ -66,11 +66,15 @@ def test_asking_never_changes_the_game(app):
     g.scores, g.clock, g.pickup = [4, 2], 61, (5, 5)
     for key, words in (
             (pygame.K_s, "You 4, rivals 2. 1 minute 1 second left."),
+            (pygame.K_e, "2 of 3 shields."),
             (pygame.K_h, "2 of 3 shields."), (pygame.K_g, "Facing north."),
+            (pygame.K_w, "Column 5 from the west, row 5 from the south."),
             (pygame.K_l, "Column 5 from the west, row 5 from the south."),
             (pygame.K_d, "Rival 1: 3 north, 3 shields, lined up. Rival 2: "
                          "hidden, to the west. Rival 3: 1 north, 2 east, 3 "
                          "shields."),
+            (pygame.K_f, "North: edge in 5. East: edge in 5. South: hazard "
+                         "in 2. West: wall in 2. Shield: 1 north, 1 east."),
             (pygame.K_m, "North: edge in 5. East: edge in 5. South: hazard "
                          "in 2. West: wall in 2. Shield: 1 north, 1 east."),
             (pygame.K_k, "0 pulses sent")):

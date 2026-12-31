@@ -53,7 +53,7 @@ you are back in your corner.
 Each hit is a point, and the clock stops. Then there is a new field with new
 mines. Press Space to go on.
 
-To ask: E for the way to the enemy, L for your place, M for the mines that you
+To ask: E for the way to the enemy, W for your place, F for the mines that you
 know and where the buzzer sounded, S for the score and time, and G for
 everything.
 
@@ -63,11 +63,11 @@ everything.
 | Arrows | One step for each press |
 | Hold Space bar and press an arrow | Fire that way |
 | E | The way to the enemy |
-| L | Your place |
-| M | The mines you know, and where the buzzer sounded |
+| W | Your place |
+| F | The mines you know, and where the buzzer sounded |
 | S | Score and time |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -123,12 +123,12 @@ is in Options, under Practice.
 | Z and X | Turn left or right on the spot |
 | G | The way you face |
 | D | Where the rivals are |
-| M | What is around you: the first wall, edge or hazard each way |
-| H | Shields |
-| L | Where you are |
+| F | What is around you: the first wall, edge or hazard each way |
+| E | Shields |
+| W | Where you are |
 | S | Score and time |
 | K | Numbers of this round |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 

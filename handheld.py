@@ -32,7 +32,7 @@ HELP = [
     "at you, and you are back in your corner.",
     "Each hit is a point, and the clock stops. Then there is a new field "
     "with new mines. Press Space to go on.",
-    "To ask: E for the way to the enemy, L for your place, M for the mines "
+    "To ask: E for the way to the enemy, W for your place, F for the mines "
     "that you know and where the buzzer sounded, S for the score and time, "
     "and G for everything.",
     "Options changes the speed, the mines and the enemy. Game type has "
@@ -44,7 +44,7 @@ HELP = [
 class Handheld(Base):
     """The part of the app that plays the original game."""
     HINT = ("Arrows: move   Hold Space + arrow: fire   E: enemy   "
-            "M: mines   S: score   F1: help")
+            "F: mines   S: score   F1: help")
     BUSY, PLAIN = (LIVE,), Rules()
 
     def __init__(self, app, seed: int) -> None:
@@ -56,8 +56,10 @@ class Handheld(Base):
 
     # ---- keys ------------------------------------------------------------
     def questions(self) -> dict:
-        return {pygame.K_s: self.score_text, pygame.K_l: self.place_text,
-                pygame.K_e: self.enemy_text, pygame.K_m: self.mines_text,
+        return {pygame.K_s: self.score_text, pygame.K_w: self.place_text,
+                pygame.K_l: self.place_text,
+                pygame.K_e: self.enemy_text, pygame.K_f: self.mines_text,
+                pygame.K_m: self.mines_text,
                 pygame.K_g: lambda: " ".join((
                     self.score_text(), self.place_text(), self.enemy_text(),
                     self.mines_text()))}

@@ -43,15 +43,15 @@ HELP = [
     "be picked up.",
     "A crackle means that a hazard is on the next square, on that side, or "
     "north if it is high and south if it is low. Do not drive onto it.",
-    "To ask: G for your heading, D for the rivals, H for shields, M for what "
-    "is around you, L for where you are, S for score and time, K for "
-    "numbers. Backspace says the last message again. Escape stops the game. "
-    "F1 tells you what to do now.",
+    "To ask: G for your heading, D for the rivals, E for shields, F for what "
+    "is around you, W for where you are, S for score and time, K for numbers. "
+    "Backspace or Grave, the key above Tab, says the last message again. "
+    "Escape stops the game. F1 tells you what to do now.",
 ]
 GUIDE = [
     "Start with Learn the sounds.",
-    "In Driving, there are walls but no rivals. Drive around. Press M to "
-    "hear what is north, east, south and west of you.",
+    "In Driving, there are walls but no rivals. Drive around. Press F to hear "
+    "what is north, east, south and west of you.",
     "In Hazards, listen for the crackle. Try to cross the field without a "
     "burn. Nothing takes your shields in practice.",
     "In A rival standing still, find the rival by its sound, line up until "
@@ -64,7 +64,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Tank Battle"
-    VERSION = "1.5.0"                    # keep the same as pyproject.toml
+    VERSION = "1.6.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "ticking": "Clock volume",
         "danger": "Danger volume", "rival 0": "Rival volume",
@@ -128,7 +128,7 @@ class App(OriginalFirst, Shell):
         "race": "Race to 10 points: won with {} seconds left",
         "challenge": "Challenge round: {} points"}
     HINT = ("Arrows: drive   Space: pulse   Z, X: turn   D: rivals   "
-            "M: map   F1: help   Esc: menu")
+            "F: map   F1: help   Esc: menu")
     game: Game | None
 
     def __init__(self, **more):
@@ -189,9 +189,12 @@ class App(OriginalFirst, Shell):
     @or_original
     def game_key(self, key):
         g = self.game
-        ask = {pygame.K_s: self.score_text, pygame.K_h: self.shields_text,
+        ask = {pygame.K_s: self.score_text, pygame.K_e: self.shields_text,
+               pygame.K_h: self.shields_text,
+               pygame.K_w: self.place_text,
                pygame.K_l: self.place_text, pygame.K_g: self.heading_text,
-               pygame.K_d: self.rivals_text, pygame.K_m: self.map_text,
+               pygame.K_d: self.rivals_text, pygame.K_f: self.map_text,
+               pygame.K_m: self.map_text,
                pygame.K_k: self.numbers_text}
         if key in ask:
             if key == pygame.K_g:
@@ -508,7 +511,7 @@ class App(OriginalFirst, Shell):
         if g.state == READY:
             return "Press the Space bar to start."
         if not g.rivals:
-            return ("Drive with the arrow keys. Press M to hear what is "
+            return ("Drive with the arrow keys. Press F to hear what is "
                     "around you.")
         return ("Drive with the arrow keys until a rival's sound has a bell "
                 "in it. Then press the Space bar. When you hear three quick "
